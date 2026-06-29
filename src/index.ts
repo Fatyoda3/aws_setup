@@ -4,7 +4,11 @@ import {
   DynamoDBClientConfig,
   paginateScan,
 } from "@aws-sdk/client-dynamodb";
-import { DynamoDBDocumentClient, ScanCommand } from "@aws-sdk/lib-dynamodb";
+import {
+  DynamoDBDocumentClient,
+  GetCommand,
+  ScanCommand,
+} from "@aws-sdk/lib-dynamodb";
 import chalk from "chalk";
 import { createTable } from "./db/create_table.js";
 import { putItem } from "./db/put_item.js";
@@ -35,20 +39,28 @@ const main = async (): Promise<void> => {
     TableName: "Users",
     Item: {
       id: "1",
-      name: "John Doe",
-      email: "john@example.com",
+      name: "Jane Dime",
+      email: "Jane@example.com",
     },
   };
-  /* 
+
   const acknowledgement = await putItem(dbClient, putCommandInput);
   console.log(acknowledgement);
- */
+  console.log();
+  console.log();
+  console.log();
+
+  const retrievedItem = await dbClient.send(
+    new GetCommand({ TableName: "Users", Key: { id: `1` } }),
+  );
+  console.log(retrievedItem);
+
   /*   const allItems = await dbClient.send(new ScanCommand({ TableName: "Users" }));
   console.log(allItems);
  */
   // await mockItems(putCommandInput, dbClient);
 
-  await scrollItems(client);
+  // await scrollItems(client);
   dbClient.destroy();
 };
 
