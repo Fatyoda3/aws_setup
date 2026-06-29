@@ -9,8 +9,7 @@ export const createTable = async (client: DynamoDBClient) => {
   });
 
   try {
-    const result = await client.send(command);
-    return result;
+    return await client.send(command);
   } catch (err: any) {
     console.error("Error:", err.message);
     return null;
