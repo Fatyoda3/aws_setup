@@ -1,5 +1,5 @@
 import {
-  // CreateTableCommandOutput,
+  CreateTableCommandOutput,
   DynamoDBClient,
   DynamoDBClientConfig,
   paginateScan,
@@ -10,8 +10,8 @@ import {
   ScanCommand,
 } from "@aws-sdk/lib-dynamodb";
 import chalk from "chalk";
-import { createTable } from "./db/create_table.js";
-import { putItem } from "./db/put_item.js";
+import { createTable } from "./repository/create_table.js";
+import { putItem } from "./repository/put_item.js";
 import { randomUUID } from "crypto";
 
 const main = async (): Promise<void> => {
@@ -53,14 +53,15 @@ const main = async (): Promise<void> => {
   const retrievedItem = await dbClient.send(
     new GetCommand({ TableName: "Users", Key: { id: `1` } }),
   );
+
   console.log(retrievedItem);
 
   /*   const allItems = await dbClient.send(new ScanCommand({ TableName: "Users" }));
   console.log(allItems);
  */
   // await mockItems(putCommandInput, dbClient);
-
   // await scrollItems(client);
+
   dbClient.destroy();
 };
 
